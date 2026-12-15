@@ -1,0 +1,870 @@
+{
+ "header": {
+  "record": "header",
+  "protocol": "R17_protocol.md (frozen 2026-10-28, amendment A 2026-10-28)",
+  "time": "2026-10-28 11:48:18",
+  "env": {
+   "python": "3.12.10",
+   "torch": "2.9.1+rocm7.2.1",
+   "transformers": "5.21.0",
+   "numpy": "2.5.4",
+   "platform": "Windows-11-10.0.26300-SP0",
+   "device": "cuda",
+   "gpu": "AMD Radeon RX 7700 XT",
+   "hip": "7.2.53211-158bd99533",
+   "cuda": null
+  },
+  "attn": "eager",
+  "stat_gate": {
+   "ok": true,
+   "rows": [
+    {
+     "dose": 0.25,
+     "counterweight": -1.0,
+     "relay": 1.0,
+     "null": 0.0
+    },
+    {
+     "dose": 0.5,
+     "counterweight": -1.0,
+     "relay": 1.0,
+     "null": 0.0
+    },
+    {
+     "dose": 0.75,
+     "counterweight": -1.0000000000000002,
+     "relay": 1.0000000000000002,
+     "null": 0.0
+    },
+    {
+     "dose": 1.0,
+     "counterweight": -1.0,
+     "relay": 1.0,
+     "null": 0.0
+    }
+   ]
+  },
+  "data_sha256": "bdbeeafa2043f764438474ba4f9667fb55cdd0a80939f4375429c960bb2f6076",
+  "names": [
+   "Mary",
+   "John",
+   "Tom",
+   "James",
+   "Dan",
+   "Sid",
+   "Martin",
+   "Amy",
+   "Paul",
+   "Kate",
+   "Mark",
+   "Anna",
+   "Sarah",
+   "David",
+   "Michael",
+   "Lisa",
+   "Laura",
+   "Jack",
+   "Peter",
+   "Alice",
+   "Bob",
+   "Eric",
+   "Steve",
+   "Jane",
+   "Emma",
+   "Chris",
+   "Alex",
+   "Ryan",
+   "Adam",
+   "Ben",
+   "Sam",
+   "Rose",
+   "Joe",
+   "Mike",
+   "Lucy",
+   "Grace",
+   "Henry",
+   "George",
+   "Frank",
+   "Kevin"
+  ],
+  "places": [
+   "store",
+   "garden",
+   "restaurant",
+   "school",
+   "hospital",
+   "office",
+   "house",
+   "station",
+   "park",
+   "beach",
+   "bank",
+   "church"
+  ],
+  "objects": [
+   "ring",
+   "kiss",
+   "bone",
+   "basketball",
+   "computer",
+   "necklace",
+   "drink",
+   "snack",
+   "book",
+   "ball",
+   "flower",
+   "pen"
+  ],
+  "tasks": [
+   "induction_w",
+   "ioi"
+  ],
+  "task_sha256": {
+   "induction_w": "b6c0e8e51c212a24b3e24d4221d72b3c4c8b6c30f592b7d611abe296950ff619",
+   "ioi": "5b18190b76964cab38c8bafa996b1531b1555ae15271f0b7cc280e891fb3b83a"
+  },
+  "induction_pool_size": 7965,
+  "induction_pool_sha256": "9cc7482b26530088ea97a8c17ae8ab58e3c365f8cf4ab4078c66bdfffceb1d8d",
+  "tail_max": 0.5,
+  "constants": {
+   "K_HEADS": 8,
+   "K_JOINT": 3,
+   "DATA_SEED": 17,
+   "HALF": 24,
+   "IND_RANGE": [
+    1000,
+    20000
+   ],
+   "N_IND": {
+    "sel": 32,
+    "mu": 128,
+    "ev": 64
+   },
+   "N_IOI": {
+    "sel": 8,
+    "mu": 24,
+    "ev": 24
+   },
+   "FLOOR": 0.001,
+   "MIN_HEADS": 4,
+   "TOL_REL": 0.001,
+   "ACC_GATE": {
+    "induction_w": 0.5,
+    "ioi": 0.75
+   },
+   "BOOT": 1000
+  }
+ },
+ "n_records": 212,
+ "missing": [
+  {
+   "record": "missing",
+   "repo": "EleutherAI/pythia-1.4b",
+   "step": 143000,
+   "error": "MemoryError()"
+  },
+  {
+   "record": "missing",
+   "repo": "EleutherAI/pythia-160m",
+   "step": 2000,
+   "error": "OSError(\"Can't load the model for 'EleutherAI/pythia-160m'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure 'EleutherAI/pythia-160m' is the correct path to a directory containing a file named pytorch_model.bin.\")"
+  }
+ ],
+ "pipeline_failures": [],
+ "dropout_config": [
+  [
+   "EleutherAI/pythia-1.4b",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed1",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed2",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed3",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed4",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed5",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed6",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed7",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed8",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-14m-seed9",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed1",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed2",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed3",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed4",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed5",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed6",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed7",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed8",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-160m-seed9",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-1b",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed1",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed2",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed3",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed4",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed5",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed6",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed7",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed8",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-31m-seed9",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed1",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed2",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed3",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed4",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed5",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed6",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed7",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed8",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-410m-seed9",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed1",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed2",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed3",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed4",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed5",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed6",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed7",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed8",
+   0.0,
+   0.0
+  ],
+  [
+   "EleutherAI/pythia-70m-seed9",
+   0.0,
+   0.0
+  ]
+ ],
+ "H17_1": {
+  "160m": {
+   "gated": true,
+   "heads": [
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     2
+    ]
+   ],
+   "comp_mean": 0.3307062342681715,
+   "comp_ci": [
+    0.2944885271350288,
+    0.3635097484061989
+   ],
+   "share_ln": 0.0011835371543775085,
+   "accuracy": 0.9756944444444444
+  },
+  "410m": {
+   "gated": true,
+   "heads": [
+    [
+     11,
+     4
+    ],
+    [
+     18,
+     8
+    ],
+    [
+     17,
+     10
+    ]
+   ],
+   "comp_mean": 0.676357293473722,
+   "comp_ci": [
+    0.6551473009397083,
+    0.6986326266384709
+   ],
+   "share_ln": 0.0018459864767217306,
+   "accuracy": 1.0
+  },
+  "1.4b": {
+   "gated": true,
+   "heads": [
+    [
+     15,
+     15
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     13,
+     1
+    ]
+   ],
+   "comp_mean": 0.501818809287756,
+   "comp_ci": [
+    0.4687270393721654,
+    0.5377401695787829
+   ],
+   "share_ln": 0.0044998762948792745,
+   "accuracy": 1.0
+  },
+  "1b": {
+   "gated": true,
+   "heads": [
+    [
+     12,
+     1
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     14,
+     2
+    ]
+   ],
+   "comp_mean": 0.15185854450974653,
+   "comp_ci": [
+    0.12540366372182307,
+    0.17973326284689398
+   ],
+   "share_ln": 0.010855687387984508,
+   "accuracy": 1.0
+  },
+  "verdict": "REPLICATED"
+ },
+ "H17_2": {
+  "14m/induction_w": {
+   "n": 1,
+   "median_rho_blocks": -0.18168867656831267,
+   "median_c_dr_blocks": -0.5864417983461877,
+   "verdict": "INSUFFICIENT"
+  },
+  "31m/induction_w": {
+   "n": 2,
+   "median_rho_blocks": -0.021962726289776614,
+   "median_c_dr_blocks": 0.06921692404869242,
+   "verdict": "INSUFFICIENT"
+  },
+  "70m/induction_w": {
+   "n": 4,
+   "median_rho_blocks": -0.18321968036356628,
+   "median_c_dr_blocks": -0.20945230195042563,
+   "verdict": "INSUFFICIENT"
+  },
+  "160m/induction_w": {
+   "n": 6,
+   "median_rho_blocks": -0.32911395822903455,
+   "median_c_dr_blocks": -0.20020641781657453,
+   "p_rho_blocks_less": 0.015625,
+   "p_rho_blocks_greater": 1.0,
+   "p_c_blocks_less": 0.015625,
+   "p_c_blocks_greater": 1.0,
+   "verdict": "PER-EXAMPLE COUNTERWEIGHT"
+  },
+  "410m/induction_w": {
+   "n": 10,
+   "median_rho_blocks": -0.7264473412254101,
+   "median_c_dr_blocks": -0.32966915600785895,
+   "p_rho_blocks_less": 0.001953125,
+   "p_rho_blocks_greater": 0.9990234375,
+   "p_c_blocks_less": 0.001953125,
+   "p_c_blocks_greater": 0.9990234375,
+   "verdict": "PER-EXAMPLE COUNTERWEIGHT"
+  },
+  "14m/ioi": {
+   "n": 0,
+   "median_rho_blocks": null,
+   "median_c_dr_blocks": null,
+   "verdict": "INSUFFICIENT"
+  },
+  "31m/ioi": {
+   "n": 0,
+   "median_rho_blocks": null,
+   "median_c_dr_blocks": null,
+   "verdict": "INSUFFICIENT"
+  },
+  "70m/ioi": {
+   "n": 0,
+   "median_rho_blocks": null,
+   "median_c_dr_blocks": null,
+   "verdict": "INSUFFICIENT"
+  },
+  "160m/ioi": {
+   "n": 10,
+   "median_rho_blocks": 0.06159611442500179,
+   "median_c_dr_blocks": 0.0047968761988071915,
+   "p_rho_blocks_less": 0.7216796875,
+   "p_rho_blocks_greater": 0.3125,
+   "p_c_blocks_less": 0.34765625,
+   "p_c_blocks_greater": 0.6875,
+   "verdict": "INCONCLUSIVE"
+  },
+  "410m/ioi": {
+   "n": 9,
+   "median_rho_blocks": -0.4513580129849656,
+   "median_c_dr_blocks": -0.15148946868155352,
+   "p_rho_blocks_less": 0.01953125,
+   "p_rho_blocks_greater": 0.986328125,
+   "p_c_blocks_less": 0.02734375,
+   "p_c_blocks_greater": 0.98046875,
+   "verdict": "PER-EXAMPLE COUNTERWEIGHT"
+  },
+  "primary": {
+   "cell": "410m/ioi",
+   "predicted": "PER-EXAMPLE COUNTERWEIGHT",
+   "observed": "PER-EXAMPLE COUNTERWEIGHT",
+   "supported": true
+  }
+ },
+ "H17_3": {
+  "induction_w": {
+   "n": 23,
+   "spearman": -0.7621644706187518,
+   "p_one_sided": 9.999000099990002e-05,
+   "p_holm": 0.00019998000199980003,
+   "supported": true,
+   "emergence_size": "410m"
+  },
+  "ioi": {
+   "n": 19,
+   "spearman": -0.6158402871356009,
+   "p_one_sided": 0.004199580041995801,
+   "p_holm": 0.004199580041995801,
+   "supported": true,
+   "emergence_size": "410m"
+  }
+ },
+ "H17_4": {
+  "induction_w": {
+   "trajectories": [
+    {
+     "repo": "EleutherAI/pythia-160m",
+     "gated_steps": [
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000
+     ]
+    },
+    {
+     "repo": "EleutherAI/pythia-160m-seed1",
+     "gated_steps": [
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 2000,
+     "rho_blocks_earliest": -0.0753640424829259,
+     "rho_blocks_final": -0.4856363896704809,
+     "ta": true,
+     "tb": false
+    },
+    {
+     "repo": "EleutherAI/pythia-160m-seed2",
+     "gated_steps": [
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 2000,
+     "rho_blocks_earliest": 0.05836729033905173,
+     "rho_blocks_final": -0.3536323323898959,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-410m",
+     "gated_steps": [
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 2000,
+     "rho_blocks_earliest": 0.06747564875854309,
+     "rho_blocks_final": -0.8392476599358196,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-410m-seed1",
+     "gated_steps": [
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 2000,
+     "rho_blocks_earliest": 0.35066065548547776,
+     "rho_blocks_final": -0.8446726910511432,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-410m-seed2",
+     "gated_steps": [
+      2000,
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 2000,
+     "rho_blocks_earliest": 0.22449930424887973,
+     "rho_blocks_final": -0.8688166767957934,
+     "ta": true,
+     "tb": true
+    }
+   ],
+   "n_evaluable": 5,
+   "ta": {
+    "successes": 5,
+    "verdict": "SUPPORTED"
+   },
+   "tb": {
+    "successes": 4,
+    "verdict": "NOT SUPPORTED"
+   }
+  },
+  "ioi": {
+   "trajectories": [
+    {
+     "repo": "EleutherAI/pythia-160m",
+     "gated_steps": [
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 8000,
+     "rho_blocks_earliest": 0.28455472203969207,
+     "rho_blocks_final": 0.18030756283526217,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-160m-seed1",
+     "gated_steps": [
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 8000,
+     "rho_blocks_earliest": 0.5485743545202164,
+     "rho_blocks_final": 0.26700848919598397,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-160m-seed2",
+     "gated_steps": [
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 8000,
+     "rho_blocks_earliest": -0.19775607676906914,
+     "rho_blocks_final": -0.20442746062376127,
+     "ta": true,
+     "tb": false
+    },
+    {
+     "repo": "EleutherAI/pythia-410m",
+     "gated_steps": [
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 4000,
+     "rho_blocks_earliest": 0.789627288986859,
+     "rho_blocks_final": -0.756915992932673,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-410m-seed1",
+     "gated_steps": [
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 4000,
+     "rho_blocks_earliest": 0.7043761056377242,
+     "rho_blocks_final": -0.5859563936976517,
+     "ta": true,
+     "tb": true
+    },
+    {
+     "repo": "EleutherAI/pythia-410m-seed2",
+     "gated_steps": [
+      4000,
+      8000,
+      16000,
+      32000,
+      64000,
+      143000
+     ],
+     "earliest": 4000,
+     "rho_blocks_earliest": 0.5906778663380525,
+     "rho_blocks_final": -0.7295461552215873,
+     "ta": true,
+     "tb": true
+    }
+   ],
+   "n_evaluable": 6,
+   "ta": {
+    "successes": 6,
+    "verdict": "SUPPORTED"
+   },
+   "tb": {
+    "successes": 5,
+    "verdict": "SUPPORTED"
+   }
+  }
+ },
+ "H17_5": {
+  "induction_w": {
+   "n": 15,
+   "spearman": -0.2951797472769969,
+   "p_one_sided": 0.14108589141085892,
+   "p_holm": 0.28217178282171784,
+   "supported": false
+  },
+  "ioi": {
+   "n": 16,
+   "spearman": 0.027116307227332024,
+   "p_one_sided": 0.5594440555944405,
+   "p_holm": 0.5594440555944405,
+   "supported": false
+  }
+ }
+}

@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{underscore}
+\usepackage{placeins}
+\usepackage{array}
+\usepackage{longtable}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{Relay or Counterweight?\\[4pt]\large Downstream Responses to Hidden-Unit and Attention-Head Ablation}
+\author{Mohamed Abdessalem Bal}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Remove a component from a trained network and the components downstream of it either pass the damage on or push back against it. Recent work recasts this ``self-repair'' as a coupling that already exists in the intact model, a counterweight, and leaves open how training produces it. We study that question under controlled training, one factor at a time, with every hypothesis frozen in a dated protocol before the runs that test it, and we report every preregistered prediction, including the sixteen of forty-two that failed. We first show that a squared-error compensation ratio is a fixed algebraic function of the covariance between the direct effect of an ablation and the downstream response, that a plain relay sits at exactly $-3$ on it, and that opposition and protection are different quantities: a downstream path can oppose an ablation along the direction of the damage and still enlarge the total output change. In two-path networks, a perturbation shared by the two paths that read a layer reverses the sign of the coupling, while the same noise drawn independently for each path leaves a relay in every seed (0/10 counterweights against 9/10 when shared, in both dropout and multiplicative Gaussian noise); this dissociation survives a later correction of our unit-selection rule, which had biased earlier rounds towards relays. A second preregistered study isolates the mechanism. An analytic penalty on the summed sensitivity of the two paths produces opposition without any injected noise (10/10), an added penalty on their difference removes it at comparable fit (10/10), and equalizing the initial split between the paths at a fixed initial function turns shared-noise training from opposition to cooperation (10/10); the same selective effect of the difference penalty holds with a nonlinear branch. Opposition under shared noise is, however, weak and unreliable on its own (7/10), and it rarely reduces the squared output displacement (3/10). In transformers trained from scratch without dropout, the per-example counterweight is concentrated in the final LayerNorm, and whole-head dropout lowers the block coupling only when one mask reaches every reader of the head. In public Pythia checkpoints the downstream blocks do become per-example counterweights, from 410M parameters, after an early relay phase; the opposition is present at 3\% of the ablation, and in induction it is partly specific to the ablated head. A direct test of a denoising account of counterweights failed where the training cause is known, and an unregistered pilot on Pythia-70M found no selective opposition to training-like perturbations of a head. The ingredients of the first-order argument are known; what we add is a controlled, preregistered dissociation of sharing, initialization and penalty, and a measured separation of opposition from protection.
+\end{abstract}
+
+\section{Introduction}
+Ablation is the default causal test in interpretability: remove a component, measure what changes, attribute the change to the component. The test is only as good as the assumption that nothing else moves. In large language models something else does move. When an attention layer is ablated, later layers change their contribution in a way that partly undoes the ablation \citep{mcgrath2023hydra}; part of that response is LayerNorm rescaling and part is carried by sparse sets of neurons \citep{rushing2024selfrepair}; backup heads that look inert in the intact model become important once a primary circuit is removed \citep{wang2023ioi,gong2026coax}. The most recent account reframes the whole phenomenon. Downstream directions respond to graded interventions on a core component along a straight line whose slope is fixed before any ablation happens; most of these slopes are negative, so most downstream directions are \emph{counterweights} that already oppose the core in the clean model \citep{ahmad2026dose}. On this account, self-repair is not a reaction to damage. It is a standing coupling that damage reveals.
+
+That reframing sharpens a question it does not answer, and that its authors state as open: where do counterweights come from? The coupling is present in base models as well as instruction-tuned ones \citep{ahmad2026dose}, it appears in models trained without dropout \citep{mcgrath2023hydra}, and dropout strengthens it in small language models without being necessary for it \citep{withinnoise2026trophic}. Each observation constrains the answer. None of them identifies which ingredient of training sets the sign of a coupling.
+
+We take the question to settings small enough to change one training factor at a time and measure the sign of the coupling with a readout whose behaviour on known cases has been checked. Five findings organize the paper.
+
+\paragraph{Shared noise on a layer reverses the sign.} In two-path networks the coupling between an ablated layer and the path that reads it is not a counterweight unless a perturbation of that layer reaches both of its readers during training. Dropout and multiplicative Gaussian noise on the layer turn it into a counterweight in nearly every seed; additive noise does so in six of ten. The same noise drawn independently for the direct and the downstream path leaves a relay in every seed, although it acts on the same layer with the same law and costs the same fit. Noise elsewhere, on the input, the targets or the downstream layer, leaves it a relay or makes it a stronger one. Deleting units is not needed: Gaussian noise with dropout's mean and variance \citep[Sec.~10]{srivastava2014dropout}, which never deletes anything, has the same effect. These rounds selected the ablated units by a rule that favours relays; a post hoc check with neutral selection keeps every one of these directions and the shared-versus-independent dissociation, and withdraws two weaker statements (Section~\ref{sec:selection}).
+
+\paragraph{The sum penalty creates opposition, and the initial split selects it.} With shared noise the loss prices only the summed sensitivity of the two paths, and independent draws add a price on their difference. In a second preregistered study an analytic penalty on the sum produces opposition without any injected noise, an added penalty on the difference removes it at comparable fit, and equalizing the initial split between the paths turns shared-noise training from opposition to cooperation. Opposition is not protection: under shared noise the downstream path opposes the ablation along the damage in most seeds but reduces the squared output change in few (Section~\ref{sec:r29}).
+
+\paragraph{In small transformers, the counterweight is mostly the normalization.} Trained without dropout, the per-example counterweight measured on attention heads is concentrated in the final LayerNorm. The downstream blocks contribute a shift in the mean output with almost no linear covariation with the direct effect. Against no dropout, whole-head dropout lowers the block term and elementwise residual dropout shows no detectable change; we did not test the two dropout arms against each other. Whole-head dropout lowers the block term only when one mask reaches every reader of the head: splitting the direct readout from the later sublayers removes the effect, as independent draws did in the two-path networks.
+
+\paragraph{Learned counterweights need something these models lack.} In 7--9B instruction-tuned models renormalization accounts for at most 4.5\% of the recruitment of downstream directions \citep{ahmad2026dose}. Their counterweights are learned; ours, without dropout, are not. Doubling depth and mixing three tasks moves our models the wrong way: deeper blocks become per-example relays, and the total coupling of 6-layer multi-task models is positive.
+
+\paragraph{In Pythia, block counterweights appear with size and are first order.} Measured with the same decomposition on public checkpoints trained without dropout, the downstream blocks become per-example counterweights from 410M parameters, after an early relay phase in training. Their response is already present for a perturbation of 3\% of the ablation, with a slope that is nearly constant up to 30\% of it, which argues against saturation as its source. In induction the head's own perturbation is opposed more strongly than random perturbations of the same size injected at the same head; in IOI we could not separate the response from a generic contraction of any perturbation.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*]
+\item An exact identity for the compensation ratio, $\kappa=-(2E[dr]+E[r^2])/E[d^2]$, which places a pure relay at $\kappa=-3$ and shows how a small denominator destabilizes it under dropout; a bounded replacement $\rho=\mathrm{corr}(d,r)$, with an exact split of the response, and of its covariance with $d$, into normalization and block terms; calibration on constructed relays, counterweights and null pathways across ablation doses (Section~\ref{sec:readout}).
+\item A preregistered factorial study in two-path networks showing that a perturbation shared by the paths that read a layer reverses the coupling while the same noise drawn independently for each path does not, ruling out deletion, label noise and endogenous sparsity as the ingredient, and showing an early relay phase; with a disclosed correction of the unit-selection rule (Section~\ref{sec:mlp}).
+\item A preregistered dissociation of the mechanism: penalty on the sum versus the difference of the paths' sensitivities, injected versus analytic noise, and the initial split at fixed function, with opposition $C$ and protection $K$ measured separately (Section~\ref{sec:r29}).
+\item A decomposition in transformers trained from scratch showing that, without dropout, the per-example counterweight is concentrated in rescaling by the final LayerNorm, and that whole-head dropout, but not elementwise residual dropout, detectably moves the block term (Section~\ref{sec:tfm}).
+\item A first sweep for the source of learned counterweights (Section~\ref{sec:sweep}); a seed-replicated measurement of the per-example block coupling across Pythia sizes and training checkpoints, with a dose test separating first-order coupling from curvature and a matched random-perturbation control separating head-specific from generic opposition (Section~\ref{sec:pythia}); a denoising account with a preliminary test and a direct test that failed (Section~\ref{sec:denoise}), and a full ledger of failed predictions (Section~\ref{sec:negative}).
+\end{enumerate}
+
+\paragraph{What we do not claim.} Regressing the compensatory effect on the direct effect across contexts was introduced at the level of whole attention layers in Chinchilla-7B \citep[Fig.~7]{mcgrath2023hydra}, and the reversal of mean compensation in Pythia-410M IOI during training was reported by \citet{withinnoise2026trophic}; we apply the per-example coupling to single heads, with an exact split of the final normalization, across sizes, seeds and checkpoints. That dropout increases self-repair has been reported before \citep{withinnoise2026trophic}, and that dropout causes backup heads was proposed as a hypothesis \citep{wang2023ioi,chhabra2025neuroplasticity}. Training with corrupted hidden units \citep{judd1992unreliable} or noisy weights \citep{murray1992synaptic} was shown to make networks tolerant of later faults, noise at input, pre-activation and activation sites was analysed within one framework \citep{poole2014noise}, and Gaussian noise matched to dropout's mean and variance is due to \citet[Sec.~10]{srivastava2014dropout}. That training with noise on a layer penalizes the output's sensitivity to that layer is classical \citep{bishop1995noise,wager2013dropout}, and that the covariance of the dropout mask fully determines the equivalent deterministic penalty, including correlated masks, was shown by \citet[Lemma~10]{pal2020structured}; the cross term between two readers of one masked layer follows from it. Dropout training can produce negative weights even when the target is a plain sum of the inputs \citep{helmbold2017surprising}, and a ``natural dropout'' during training was proposed as an explanation of the Hydra effect \citep[p.~17]{mcgrath2023hydra}. Adjacent layers of large models partly cancel each other's contributions, a correction that emerges during pretraining \citep{patrawala2026correct}; it is the natural candidate for the generic opposition we measure against random perturbations in Pythia. To first order a perturbation $u$ of unit $i$ shared by both paths changes the output by $(a_i+g_i)u$, with $a_i$ the direct weight and $g_i$ the downstream sensitivity, and the penalty $(a_i+g_i)^2$ contains a cross term $2a_ig_i$ that rewards opposite signs; independent draws remove it. This argument predicts the direction of our results, including the independent-draw control, but it leaves the split between the paths free: any pair with the same sum pays the same shared-noise penalty. Which split training reaches, and whether the opposition protects the output, are what Section~\ref{sec:r29} measures. The argument does not give the magnitude of the effect, its non-monotone dependence on the dropout rate, the early relay phase, or why the counterweights of large models are not normalization.
+
+\section{Background}
+\label{sec:background}
+\paragraph{Self-repair and backups.} \citet{mcgrath2023hydra} documented compensation by later attention layers in Chinchilla-7B and stressed that it occurs without any form of dropout. \citet{rushing2024selfrepair} estimated that about 30\% of direct-effect self-repair across several model families comes from LayerNorm rescaling, with the remainder carried by sparse anti-erasure neurons. Conditional co-ablation recovers backups by ranking components on the growth of their effect after a primary set is removed \citep{gong2026coax}. \citet{ahmad2026dose} measure the response of downstream directions to graded interventions $\lambda\in[-1,1]$ on a core component, find it affine, $E_r(\lambda)=\mathrm{own}_r+\gamma_r\lambda$, and classify directions by the sign of $\gamma_r$: 52 of 68 significant directions across four models are counterweights and 16 are relays; renormalization accounts for at most 4.5\% of recruitment. In tabular foundation models, earlier reports of repair were traced to passive redundancy \citep{xiaohan2026tfm}. In small GPT-2-style models trained on TinyStories, measured self-repair was $0.36$ without dropout, $0.62$ with standard dropout and $0.67$ with DropHead at rate $0.1$ per sequence, and compensation in Pythia-410M was negative early in training and positive later \citep{withinnoise2026trophic}.
+
+\paragraph{Noise in training.} Dropout was introduced to prevent co-adaptation \citep{hinton2012coadaptation,srivastava2014dropout}. To second order it is an adaptive quadratic penalty \citep{wager2013dropout}, and training with additive input noise is equivalent to Tikhonov regularization of the input--output Jacobian \citep{bishop1995noise}. Near a manifold of minimizers, dropout and label noise induce a slow drift along the manifold while ordinary minibatch noise does not \citep{shalova2026singular}. Self-ablation during training has been used to make transformers more interpretable, and is conceptually contrasted with dropout as promoting specialization rather than redundancy \citep{ferrao2025selfablating}.
+
+\section{A readout for the sign of a downstream coupling}
+\label{sec:readout}
+\subsection{Direct effect and downstream response}
+Let $y(x)$ be a scalar readout of a network on input $x$ and let $c$ be a component: a hidden unit, an attention head. We compute three forward passes.
+\begin{itemize}[leftmargin=*]
+\item $y_{\text{clean}}$: the unmodified network.
+\item $y_{\text{frozen}}$: $c$ is replaced by a reference value (its mean over an independent sample), and every write downstream of $c$ is clamped to its value in the clean pass. In networks with a final normalization layer its statistics are also held at their clean values.
+\item $y_{\text{full}}$: $c$ is replaced and everything downstream is recomputed.
+\end{itemize}
+\begin{definition}
+The direct effect is $d=y_{\text{frozen}}-y_{\text{clean}}$ and the downstream response is $r=y_{\text{full}}-y_{\text{frozen}}$, both random variables over inputs.
+\end{definition}
+The total change is $d+r$. A downstream path that undoes the ablation has $r\approx-d$; one that propagates and amplifies it has $r$ aligned with $d$.
+
+\subsection{The compensation ratio is an algebraic function of the covariance}
+A natural summary is the fraction of the direct damage removed by the downstream response, $\kappa=1-E[(d+r)^2]/E[d^2]$.
+\begin{proposition}
+\label{prop:kappa}
+For any $d,r$ with $E[d^2]>0$,
+\[
+\kappa=-\frac{2E[dr]+E[r^2]}{E[d^2]}.
+\]
+In particular $r=d$ gives $\kappa=-3$, $r=-d$ gives $\kappa=1$, $r=0$ gives $\kappa=0$, and $\kappa\le1$ with equality only when $r=-d$ almost surely.
+\end{proposition}
+The proof is one line (Appendix~\ref{app:proofs}). With $E[d]=0$, $\kappa$ is the Nash--Sutcliffe efficiency of $-r$ as a prediction of $d$, whose decomposition into correlation, bias and variability terms is given by \citet{gupta2009nse}; that ratios dividing by small direct effects take extreme values was noted by \citet{rushing2024selfrepair}. Two consequences matter in practice. First, values of $\kappa$ near $-3$ do not indicate an amplification law; they are what a pure relay produces by construction, and we observed exactly this concentration before deriving the identity. Second, $\kappa$ is a ratio whose denominator $E[d^2]$ is the direct importance of the component. Regularizers such as dropout can make every unit individually unimportant, and a small $E[d^2]$ destabilizes $\kappa$ whenever $r$ does not shrink with $d$. In our runs with dropout rates $0.3$ and $0.4$, $E[d^2]/\mathrm{Var}(y)$ fell to between $2\times10^{-4}$ and $4\times10^{-3}$, and $\kappa$ ranged from $-18$ to $-0.6$ across seeds of a single arm.
+
+\subsection{A bounded readout and its decomposition}
+We therefore use
+\[
+\rho=\mathrm{corr}(d,r)\in[-1,1],
+\]
+with $\rho<0$ a counterweight and $\rho>0$ a relay, and report the unnormalized coupling $c_{dr}=E[dr]/E[d^2]$ alongside it. The two differ when $d$ and $r$ have nonzero means, which mean-ablation produces: $c_{dr}$ then includes a product of means that $\rho$ removes. This distinction turns out to be decisive in transformers (Section~\ref{sec:tfm}).
+
+In networks with a final LayerNorm we compute a fourth pass, $y_{\text{ln}}$, identical to $y_{\text{frozen}}$ except that the final normalization statistics are recomputed. The response then splits exactly,
+\[
+r=\underbrace{(y_{\text{ln}}-y_{\text{frozen}})}_{r_{\text{LN}}}+\underbrace{(y_{\text{full}}-y_{\text{ln}})}_{r_{\text{blocks}}},
+\]
+into a part due only to rescaling and a part due to recomputation of every downstream block. The split is exact for $r$ and for $\mathrm{cov}(d,r)$. The correlations of the two parts do not add: $\rho=(\sigma_{\text{LN}}/\sigma_r)\rho_{\text{LN}}+(\sigma_{\text{blocks}}/\sigma_r)\rho_{\text{blocks}}$.
+
+\subsection{Opposition and protection are different quantities}
+\label{sec:ck}
+When many components are ablated one at a time, we pool their effects. Write $A=\sum_iE[d_i^2]$, $B=\sum_iE[r_i^2]$ and $X=\sum_iE[d_ir_i]$ over components $i$ and inputs, and define
+\[
+C=\frac{-2X}{A+B}\in[-1,1],\qquad K=1-\frac{\sum_iE[(d_i+r_i)^2]}{A}=\frac{-2X-B}{A}.
+\]
+$C>0$ is \emph{opposition}: the response points against the direct effect. $K$ is the pooled version of $\kappa$ and measures \emph{protection}: $K>0$ means a smaller squared output change than with the downstream path frozen. With the regression gain $g=-X/A$ of $r$ on $-d$ and the relative response energy $q=B/A$,
+\[
+C=\frac{2g}{1+q},\qquad K=2g-q .
+\]
+A positive gain gives opposition, but protection needs $2g>q$: a response that opposes the damage along $d$ and also adds energy in other directions ($q$ large) is a counterweight that does not protect. $r=-3d$, for instance, gives $C=0.6$ and $K=-3$. We use $C$ and $K$ in Section~\ref{sec:r29} and report both wherever both are available.
+
+\subsection{Calibration}
+\label{sec:calibration}
+We checked the readout on three constructed networks whose answer is known: a counterweight built so that $r=-d$, a relay built so that $r=d$, and a network in which no downstream path reads the ablated unit. At ablation doses $\alpha\in\{0.25,0.5,0.75,1\}$, where the unit is scaled by $1-\alpha$, the readout returned $-1.0000$, $+1.0000$ and $0$ in every case (Table~\ref{tab:cal}, Figure~\ref{fig:instrument}b). This gate was rerun before every experiment that used the readout. In transformers we added a bookkeeping gate: a forward pass with the head replaced and all later writes clamped to their clean values must reproduce $y_{\text{ln}}$; the largest error over every measured head in every run was $7.6\times10^{-6}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_instrument.pdf}
+\caption{(a) The ablation decomposition into a direct effect $d$ with downstream writes frozen and a downstream response $r$ when they are recomputed. (b) The readout on constructed networks across ablation doses.}
+\label{fig:instrument}
+\end{figure}
+
+\section{Protocol}
+\label{sec:protocol}
+Every experiment was preceded by a dated protocol file stating the arms, the number of seeds, the per-seed statistic, the hypotheses and their decision rules; protocols were not edited after the runs, except for dated deviation notes appended to them. The unit of analysis is the seed: each seed is an independent triple of initialization, data order and noise draws, and we compare arms with two-sided Mann--Whitney tests on per-seed statistics unless a protocol specified a one-sided test. Components are selected on an independent batch from the one on which they are measured. Clean performance on clean targets is reported for every arm so that effects cannot be read as differences in fit. When a development run was used to debug an instrument, it was excluded from the analysis and disclosed in the protocol. All runs on models we trained ourselves fit on two CPU cores and take about two hours in total; the measurements on public Pythia checkpoints (Section~\ref{sec:pythia}) ran in fp32 on one consumer GPU. For those checkpoints the unit is the training run, a protocol also fixed gates that exclude a run from confirmatory tests, and one-sided Wilcoxon tests over runs were preregistered.
+
+\section{Two-path networks: shared noise on a layer reverses the sign}
+\label{sec:mlp}
+\paragraph{Setup.} The network is $y=v_1^\top h_1+v_2^\top\tanh(W_2h_1)+c$ with $h_1=\tanh(W_1x)$, 16 units in each hidden layer and $x\in\mathbb{R}^8$. Its two paths from $h_1$ to $y$, one direct and one through $h_2$, make the downstream response of an $h_1$ ablation well defined. The target is a fixed random teacher with four tanh units. Training uses Adam (learning rate $3\times10^{-3}$), minibatches of 16 and 3200 steps. For each seed we mean-ablate each of the four $h_1$ units with the largest damage and average $\rho$ over them; we call this per-seed statistic $S$. In these preregistered rounds ``damage'' was the squared output change after downstream recomputation. Section~\ref{sec:selection} shows that this choice favours relays and reports every arm under neutral selection.
+
+\paragraph{Confirmatory test.} Without noise the coupling is a relay in every seed (Table~\ref{tab:r12}); this baseline does not survive neutral unit selection, where it is close to zero (Section~\ref{sec:selection}). Dropout on $h_1$ makes it a counterweight in every seed (median $S=-0.52$ against $+0.69$; Mann--Whitney, one-sided $p=9\times10^{-5}$ as preregistered with the normal approximation and continuity correction, two-sided $p=1.8\times10^{-4}$ in the table; the exact one-sided value for complete separation of two groups of ten is $5.4\times10^{-6}$). The difference is not a difference in fit: label noise at half the target's standard deviation leaves the network a relay in every seed while fitting the clean target worse than dropout does (relative MSE $0.010$ against $0.004$).
+
+\input{tables/tab_r12}
+
+\paragraph{Mechanism.} With ten fresh seeds per arm we varied what the noise is and where it enters (Table~\ref{tab:r13}, Figure~\ref{fig:locus}). Multiplicative Gaussian noise $h_1\odot(1+0.5\varepsilon)$, which matches dropout at rate $0.2$ in mean and variance but never deletes a unit, produces counterweights in every seed ($p=1.8\times10^{-4}$). Additive noise on $h_1$ moves six seeds of ten and the median ($p=0.009$). Noise placed anywhere else pushes the other way: dropout on $h_2$ makes the coupling an almost perfect relay ($S=+1.00$ in every seed), and so does input noise ($+0.88$). ReLU units, which are silent on about half of the inputs, do not produce counterweights with or without an activation penalty, so endogenous absence is not a substitute for injected noise.
+
+\paragraph{Shared or independent draws.} In all these arms one noise draw reached both paths: the direct path read $v_1^\top(m\odot h_1)$ and the downstream path $\tanh(W_2(m\odot h_1))$. To separate noise on the layer from a perturbation shared by its readers, a further round with its protocol frozen in advance gave each path its own draw of the same law (Table~\ref{tab:r23}). With one draw for both paths, dropout and multiplicative noise produce counterweights in 9 of 10 seeds each; with independent draws, in none (every shared seed lies below every independent seed, one-sided $p=9\times10^{-5}$ in both families). The fit is similar: relative MSE $0.0051$ against $0.0040$ for dropout and $0.0039$ against $0.0036$ for multiplicative noise. Noise on the direct path alone gives a split outcome (four seeds near $-0.44$, six near $+0.44$), and noise on the downstream path alone moves the coupling to about zero (median $-0.02$, all seeds within $\pm0.3$); both are exploratory.
+
+\input{tables/tab_r23}
+
+\input{tables/tab_r13}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fig2_noise_locus.pdf}
+\caption{Per-seed coupling $S$ by training arm in two-path networks. Black ticks are medians. Arms marked * come from the confirmatory run, which has its own no-noise control (Table~\ref{tab:r12}).}
+\label{fig:locus}
+\end{figure}
+
+\paragraph{Dynamics.} Measuring $S$ at fixed steps during training, with the selection rule of these rounds, shows that every arm becomes a strong relay within the first 200 steps (Figure~\ref{fig:traj}). Only the arms with noise on $h_1$ then turn into counterweights, between steps 200 and 1600; with independent draws for the two paths the coupling stays a relay throughout (mean $+0.47$ and $+0.52$ at step 3200). Without noise the coupling relaxes toward zero and returns partly toward a relay. In these runs a relay came first, and a counterweight appeared later only with noise on the layer shared by its readers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig3_trajectories.pdf}
+\caption{Coupling $S$ during training in two-path networks; median and interquartile band over 10 seeds.}
+\label{fig:traj}
+\end{figure}
+
+\paragraph{Correlated shared noise.} A further preregistered round asked whether a shared perturbation must also be independent across units. Rank-2 and rank-1 shared noise gave fewer counterweights than unit-specific noise (3/10 each against 10/10; $p=1.2\times10^{-4}$ and $6.6\times10^{-4}$), as predicted. This conclusion depends on the selection rule and is withdrawn as a general claim (Table~\ref{tab:selection}).
+
+\subsection{Sensitivity to the unit-selection rule}
+\label{sec:selection}
+Selecting the units with the largest damage after downstream recomputation conditions on the outcome: a unit whose downstream path opposes its ablation lowers its own recomputed damage and is less likely to be selected. We found this after the rounds above had run. We retrained every network deterministically and recomputed $S$ with two outcome-independent rules: the four units with the largest frozen damage $E[d^2]$, and all sixteen units weighted by frozen damage (Table~\ref{tab:selection}; post hoc, not preregistered). Every direction reported in this section survives: shared dropout, multiplicative and additive noise on $h_1$ give counterweights in 10/10 seeds under both neutral rules; independent draws, input noise, dropout on $h_2$ and weight noise on $W_2$ remain relays; weight noise on $W_1$ gives counterweights. Two statements do not survive. The no-noise baseline is near zero rather than a relay (7 and 3 of 10 seeds negative), and correlated shared noise gives counterweights as well (8--9 of 10 seeds), so the requirement of independence across units rests on the selection rule. Pythia rounds select heads by frozen damage and are not affected. The study of Section~\ref{sec:r29} uses all units with no selection.
+
+\input{tables/tab_selection}
+
+\section{What selects opposition: the sum penalty and the initial split}
+\label{sec:r29}
+\input{sections/r29}
+
+\section{Transformers: the counterweight is mostly the normalization}
+\label{sec:tfm}
+\paragraph{Setup.} We trained 3-layer pre-LN transformers ($d_{\text{model}}=64$, 4 heads of width 16, MLP width 128, learned positions) from scratch on an induction task: 16 random tokens from a vocabulary of 32, repeated once, with the loss on the repeated half. Arms: no dropout; whole-head dropout at rate $0.2$ (DropHead, \citealp{zhou2020drophead}); elementwise dropout at rate $0.1$ on attention and MLP residual writes; and no LayerNorm anywhere. Eight seeds per arm, 2000 Adam steps at learning rate $10^{-3}$; every run reached accuracy at least $0.99$ on the repeated half. The readout $y$ is the logit margin of the correct token over the mean logit. For each seed we ablate the four heads of layers 0--1 with the largest damage.
+
+\paragraph{Without dropout, the per-example counterweight is the LayerNorm.} The total readout is a counterweight in every seed (median $\rho=-0.20$; Table~\ref{tab:r14}). Splitting the response shows where it comes from. The LayerNorm term opposes the direct effect in all eight seeds (median $c^{\text{LN}}_{dr}=-0.77$). The block term has a positive unnormalized coupling (median $c^{\text{blocks}}_{dr}=+0.29$) but almost no linear covariation with the direct effect: $\rho_{\text{blocks}}$ has median $-0.02$, and it stays within $\pm0.05$ of zero in every arm. The blocks shift the mean output in the direction of the mean direct effect. A zero correlation does not exclude a nonlinear dependence of $r_{\text{blocks}}$ on $d$; we measured only the linear part. Models trained without LayerNorm show no per-example counterweight ($\rho=-0.002$). In these models, the linear per-example opposition we measure is rescaling.
+
+\paragraph{Whole-head dropout moves the blocks.} DropHead lowers the block coupling toward zero (median $+0.04$ against $+0.29$; one-sided $p=0.003$; four of eight seeds negative) and deepens the total counterweight ($\rho=-0.36$ against $-0.20$, $p<10^{-4}$), largely through a stronger LayerNorm term ($p=0.001$). Elementwise residual dropout shows no detectable effect on the blocks ($p=0.93$; not an equivalence test). Each arm was compared with no dropout; the two dropout arms were not compared with each other, and they differ in rate and site as well as granularity. Our preregistered hypothesis required both forms of dropout to lower the block term, so it is not supported as stated. Read in the light of the shared-draw result of Section~\ref{sec:mlp}, DropHead perturbs a head's whole output with one draw that every later reader sees, as an ablation does; residual dropout perturbs coordinates of a sum. This reading was formed after the result. The block term separates by arm after about 250 steps (Figure~\ref{fig:tfm_traj}).
+
+\paragraph{Only a shared mask moves the blocks.} We then tested that reading with ten fresh seeds per arm and the protocol frozen in advance (Table~\ref{tab:r24}). Each reader of a head output (the MLP of the same layer, every later sublayer and the final readout) received the head through its own copy of the residual stream, so that masks could be shared or split without changing their law. With one mask for every reader, which is standard DropHead, the block coupling falls from $+0.25$ to $-0.03$ ($p=0.003$), replicating the earlier round. With one mask for the final readout and an independent one for all later sublayers it stays at $+0.21$ ($p=0.45$ against no dropout), and with one mask per reader at $+0.16$ ($p=0.19$); the shared mask is lower than both ($p=0.007$ and $p=1.2\times10^{-4}$). The LayerNorm term strengthens under all three ($c^{\text{LN}}_{dr}$ from $-0.76$ to between $-0.86$ and $-0.91$), so rescaling does not need a shared perturbation, but the blocks do. Under the shared mask $\rho_{\text{blocks}}$ also moves, slightly ($-0.08$ against $-0.01$, two-sided $p=0.001$, secondary).
+
+\input{tables/tab_r24}
+
+\input{tables/tab_r14}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_transformer_decomposition.pdf}
+\caption{Transformers: per-seed LayerNorm and block terms of the downstream response to head ablation. Eight seeds per arm.}
+\label{fig:tfm}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/fig5_transformer_trajectories.pdf}
+\caption{Block coupling during training in transformers; median and interquartile band over eight seeds.}
+\label{fig:tfm_traj}
+\end{figure}
+
+\paragraph{Why rescaling opposes.} With the final normalization $\mathrm{LN}(x)=\gamma\odot(x-\mu(x))/\sigma(x)+\beta$, the frozen and recomputed passes differ only in $\mu$ and $\sigma$. A head whose write is large and aligned with the residual stream raises $\sigma$; replacing it by its mean usually lowers $\sigma$, so the recomputed pass rescales every surviving direction upward by $\sigma_{\text{clean}}/\sigma_{\text{abl}}>1$. Because most of the margin is carried by components other than the ablated head, the surviving margin is positive and its rescaling raises $y$, opposing a direct effect that lowered it. Appendix~\ref{app:ln} gives the exact expression.
+
+\section{Where do learned counterweights come from?}
+\label{sec:sweep}
+\input{sections/sweep}
+
+\section{Pythia: learned block counterweights at scale}
+\label{sec:pythia}
+\input{sections/pythia}
+
+\FloatBarrier
+\section{A denoising account}
+\label{sec:denoise}
+Training with noise on a layer rewards any downstream computation that recovers the uncorrupted layer from the corrupted one, the objective that denoising autoencoders optimize explicitly \citep{vincent2008denoising}. If the units of the layer carry overlapping information, the downstream path can learn to pull each unit toward the value the others imply. A mean-ablation of one unit looks to such a path like a large noise event on that unit, and the path pushes back. The account makes a prediction that the bare sign rule does not: under noise, opposition to the ablation of unit $i$ should be stronger the more predictable $h_i$ is from $h_{-i}$.
+
+We tested this in the two-path setting with the protocol frozen in advance. For all 16 units of $h_1$ we computed the held-out ridge $R^2$ of $h_i$ from the other units and the coupling $c_{dr,i}$, and correlated the two across units within each seed. The rank correlation is negative in 9 of 10 seeds under dropout and 8 of 10 under multiplicative noise, against 6 of 10 without noise (Table~\ref{tab:r15}), which meets the preregistered decision rule. As sign tests within arm these counts give unadjusted two-sided $p=0.02$, $0.11$ and $0.75$; the difference between arms was not tested. The effect is modest, with a median rank correlation of about $-0.3$ and one dropout seed at $+0.48$. We treat it as preliminary support and not as a test of the mechanism. Redundancy is necessary but not sufficient for compensation after neuron loss \citep{barrett2016optimal}, and attention heads are often linearly predictable from a few other heads \citep{shaikh2026linear}; a direct test would intervene on the predicted peers.
+
+\input{tables/tab_r15}
+
+\paragraph{A direct test failed.} We then tested the account where the training cause is known, in networks trained with unit-specific shared noise (Section~\ref{sec:mlp}), with the protocol frozen in advance. A denoising path should oppose perturbations that leave the manifold of clean hidden states more than perturbations along it. It does not. The downstream path cancels the direct path about equally on and off the manifold (median compensation $\gamma_N=0.97$ normal to it and $\gamma_T=1.02$ along it; 5 of 10 networks with a positive contrast). A peer-reference fingerprint reached its threshold in only 5 of 10 networks. All three preregistered predictions failed (Table~\ref{tab:ledger}). Our premise was wrong: independent multiplicative noise moves the hidden state along the manifold as well as off it, so a denoising path has no reason to act off the manifold only. In these networks the counterweight is a blanket cancellation, not denoising.
+
+\section{Failed predictions}
+\label{sec:negative}
+We list every preregistered prediction that failed. Each changed what we believed.
+\begin{enumerate}[leftmargin=*]
+\item \emph{Second-order account of dropout.} Expanding the dropout loss to second order around the clean network penalizes the total sensitivity $(a_i+b_i)^2$ of the output to unit $i$, where $a_i$ is the direct and $b_i$ the downstream sensitivity. The penalty favours $a_ib_i<0$ and its unconstrained optimum $b_i=-a_i$ is a perfect counterweight. Before training anything we checked the expansion on a fixed network: at dropout rate $0.05$ it underestimates the excess loss by 44\%, against a preregistered tolerance of 15\%. It also predicted that the coupling would fall monotonically with the dropout rate. It does not: the median $\kappa$ over rates $\{0,0.05,0.1,0.2,0.3,0.4\}$ was non-monotone (rank correlation $-0.49$), with counterweights in all three seeds at rate $0.2$ on $h_1$, and decoupling rather than opposition when dropout at rate $0.3$ was applied to both hidden layers.
+\item \emph{Label noise.} Dropout and label noise share the slow-drift property of \citet{shalova2026singular}, so we bet that label noise would also produce counterweights. It did not move the coupling at either level ($p\approx0.35$).
+\item \emph{Downstream noise as a null.} We predicted that dropout on $h_2$ would leave the coupling unchanged. It made it a near-perfect relay.
+\item \emph{Endogenous absence.} We predicted that sparse ReLU activity would act as a natural dropout. It had no effect.
+\item \emph{Both forms of dropout in transformers.} Residual dropout did not move the block term.
+\item \emph{A relay without LayerNorm.} We predicted that transformers without LayerNorm would show $\rho>0$. They show $\rho\approx0$: the blocks shift the mean and do not co-vary with the direct effect.
+\item \emph{Relay first in induction.} We predicted that in Pythia the block term would start as a relay. It does for IOI (5 of 6 trajectories), but on induction one of five trajectories is already slightly negative at its earliest gated checkpoint ($-0.08$), which fails the preregistered rule.
+\item \emph{A shrinking LayerNorm share.} We predicted that the share of the counterweight carried by LayerNorm would fall with model size. It did not (Spearman $-0.30$ and $+0.03$, Holm $p=0.28$ and $0.56$).
+\item \emph{Noise on one reader's weights.} We predicted that noise on the direct readout's weights alone would not produce counterweights. It moved the coupling to about zero, with 6 of 10 seeds negative, which failed the rule.
+\item \emph{Denoising.} We predicted that counterweights trained by unit-specific noise would be stronger off the manifold of clean hidden states, and that a peer-reference fingerprint would detect them. Both failed, as did the proxy's validity check (Section~\ref{sec:denoise}).
+\end{enumerate}
+Two further predictions held as registered but rest on the unit-selection rule (Section~\ref{sec:selection}). A quantitative law for the strength of the opposition, drafted in three versions, was never frozen: network-blind baselines fit the arm medians as well as the law did, so it could not be tested.
+
+\section{Discussion}
+\paragraph{For interpretability practice.} In small transformers without dropout, a reading of ``self-repair'' from a head ablation measures the final LayerNorm. Reporting $\rho$ together with its split into $r_{\text{LN}}$ and $r_{\text{blocks}}$ costs one extra forward pass and separates rescaling from computation. Reporting $\kappa$ alone hides a relay behind a number near $-3$ and becomes unstable under dropout. Correlation and unnormalized coupling should be reported together, because a mean shift can make a block term look like a relay when it carries no input-specific response. A counterweight is not evidence of repair. Opposition ($C$, or a negative correlation) and protection ($K$) answered differently in our toy study and in the Pythia pilot, and only $K$, or a task metric, speaks to whether the output was preserved. Component selection must not depend on the downstream response that is being measured. In our case it biased every early round towards relays.
+
+\paragraph{The open problem.} Pythia models trained without dropout carry block-level per-example counterweights from 410M parameters on; our small models trained without dropout carry none. Something between the two settings produces them. Depth and task diversity at our scale do not; they produce relays. The Pythia measurements narrow the search without ending it: the counterweight is a first-order coupling, it appears with size, and within a run it replaces an early relay. In induction the head's own perturbation is opposed more strongly than matched random ones. In IOI the opposition is mostly generic at our sample size, and the difference between the head and its controls changes sign during training. Minibatch gradient noise is not it at our scale: in two-path networks, batches of 2, 16 and 256 all leave relays in every seed (medians $+0.62$, $+0.53$, $+0.78$), whereas noise injected into the weights that produce the ablated layer, which every reader sees, gives counterweights in 8 of 10 seeds. Noise injected into the direct readout's weights alone moves the coupling to about zero (median $-0.01$, 6 of 10 seeds negative), which failed our preregistered rule. Remaining candidates include width and superposition, the diversity and scale of natural-language data, and training length. The toy mechanism of Section~\ref{sec:r29} gives a reason why the answer may not be a single ingredient: a shared perturbation leaves the split between paths free, and the split that training reaches depends on where it starts. Whether any training-time sharing is at work in Pythia is open. Our one probe of it, the pilot of Section~\ref{sec:r30}, found no selective opposition to training-like perturbations.
+
+\paragraph{Limitations.} The networks we trained are small, their tasks synthetic, and our transformers cover a single training length. The Pythia evidence covers one model family up to 1.4B parameters, with ten runs per size only up to 410M, two tasks, and a random-perturbation control that establishes specificity only for induction at 410M. The two-path results use a scalar regression target. The direction of the sign rule follows from a first-order penalty argument, so its contribution lies in the shared-versus-independent dissociation, the dynamics and the decomposition rather than in the direction itself; the two-path networks have a single downstream path, and whether the shared-draw result carries over to transformers is untested. The denoising account has one weak indirect test and failed its direct test. The early two-path rounds selected units by an outcome-dependent rule; Table~\ref{tab:selection} reports every arm under neutral selection, and we withdrew the statements that did not survive. The mechanism study of Section~\ref{sec:r29} covers one toy architecture, its opposition under shared noise alone is only intermediate (7/10), and its analytic penalties are first-order. The Pythia pilot of Section~\ref{sec:r30} is exploratory, uses Pile documents that Pythia was trained on, and failed a precision gate at its last checkpoint.
+
+\section*{Reproducibility}
+Code, protocols with their dates, raw per-seed results and the scripts that produce every figure and table are released with the paper. Tables in this paper are generated directly from the result files. In the public copies of the frozen files, reviewer names are replaced by labels and local paths are normalized; \texttt{registry/REDACTION.md} maps the SHA-256 of each frozen original to its public copy.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Proofs}
+\label{app:proofs}
+\begin{proof}[Proof of Proposition~\ref{prop:kappa}]
+$E[(d+r)^2]=E[d^2]+2E[dr]+E[r^2]$, so $\kappa=1-E[(d+r)^2]/E[d^2]=-(2E[dr]+E[r^2])/E[d^2]$. Substituting $r=d$ gives $-3$, $r=-d$ gives $1$ and $r=0$ gives $0$. Since $E[(d+r)^2]\ge0$, $\kappa\le1$, with equality only if $d+r=0$ almost surely.
+\end{proof}
+
+\section{The LayerNorm term}
+\label{app:ln}
+Write the final residual stream after ablation as $x'$ and the clean one as $x$. With statistics frozen, the normalized vector is $z_f=(x'-\mu(x))/\sigma(x)$; with statistics recomputed it is $z_\ell=(x'-\mu(x'))/\sigma(x')$. For a readout $y=u^\top(\gamma\odot z+\beta)$,
+\[
+r_{\text{LN}}=u^\top\gamma\odot(z_\ell-z_f)
+=\Big(\tfrac{\sigma(x)}{\sigma(x')}-1\Big)\,u^\top\gamma\odot z_f\;-\;\frac{\mu(x')-\mu(x)}{\sigma(x')}\,u^\top\gamma .
+\]
+When the mean term is small, $r_{\text{LN}}$ is the surviving readout scaled by $\sigma(x)/\sigma(x')-1$. If the ablation lowers $\sigma$ and the surviving readout keeps the sign of the clean one while $d$ has the opposite sign, $r_{\text{LN}}$ opposes $d$.
+
+\section{Experimental details}
+\label{app:details}
+\paragraph{Two-path networks.} Inputs $x\sim\mathcal{N}(0,I_8)$; teacher $y^\ast=a^\top\tanh(Wx)$ with $W\in\mathbb{R}^{4\times8}$ scaled by $0.8$ and fixed seed. 4096 training points; minibatches of 16 drawn with replacement; Adam, learning rate $3\times10^{-3}$, 3200 steps. Selection on 4000 fresh inputs, means on 8000, evaluation on 8000. Dropout uses inverted scaling. Label noise is fresh Gaussian noise added to each minibatch target. The L1 arm adds $10^{-3}\cdot16\cdot E|h_1|$ to the loss.
+\paragraph{Transformers.} Pre-LN blocks with causal attention, GELU MLP, learned positional embeddings initialized at scale $0.02$, untied unembedding without bias. Batches of 64 sequences; Adam, learning rate $10^{-3}$, 2000 steps. Head means are computed per position over 256 independent sequences; selection on 256 and evaluation on 512 further sequences. DropHead scales surviving heads by $1/(1-p)$.
+\paragraph{Statistics.} Per-seed statistics are medians (transformers) or means (two-path networks) over the four selected components, as fixed in each protocol. Tests are Mann--Whitney on per-seed statistics. No correction for multiple comparisons is applied to exploratory tests, which are labelled as such.
+
+\section{Calibration table}
+\input{tables/tab_cal}
+
+\section{Preregistered hypotheses}
+\label{app:ledger}
+\input{tables/tab_ledger}
+
+\end{document}

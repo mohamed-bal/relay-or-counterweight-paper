@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering\small
+\caption{Pythia final checkpoints (step 143000). Medians over gated runs of the run-level medians over selected heads. $n$: gated runs of 10 (1 for 1B and 1.4B). comp: joint top-3 mean compensation of the original run.}
+\label{tab:r17size}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Size & Task & $n$ & $\rho$ & $\rho_{\text{LN}}$ & $\rho_{\text{blocks}}$ & $c^{\text{blocks}}_{dr}$ & LN share & comp \\
+\midrule
+14m & induction_w & 1 & -0.20 & -0.33 & -0.18 & -0.59 & -- & -1.24 \\
+31m & induction_w & 2 & -0.12 & -0.33 & -0.02 & +0.07 & -- & -- \\
+70m & induction_w & 4 & -0.19 & -0.31 & -0.18 & -0.21 & +0.29 & -- \\
+160m & induction_w & 6 & -0.41 & -0.43 & -0.33 & -0.20 & +0.58 & -0.59 \\
+410m & induction_w & 10 & -0.80 & -0.63 & -0.73 & -0.33 & +0.20 & +0.35 \\
+1b & induction_w & 1 & -0.78 & -0.60 & -0.74 & -0.59 & +0.25 & +0.56 \\
+1.4b & induction_w & 1 & -0.88 & -0.60 & -0.88 & -0.47 & +0.13 & -0.50 \\
+\midrule
+14m & ioi & 0 & -- & -- & -- & -- & -- & -- \\
+31m & ioi & 0 & -- & -- & -- & -- & -- & -- \\
+70m & ioi & 0 & -- & -- & -- & -- & -- & -- \\
+160m & ioi & 10 & +0.06 & -0.13 & +0.06 & +0.00 & +0.01 & +0.33 \\
+410m & ioi & 9 & -0.45 & -0.10 & -0.45 & -0.15 & +0.02 & +0.68 \\
+1b & ioi & 1 & -0.82 & -0.34 & -0.82 & -0.50 & +0.01 & +0.15 \\
+1.4b & ioi & 1 & -0.92 & -0.05 & -0.92 & -0.38 & +0.00 & +0.50 \\
+\bottomrule
+\end{tabular}
+\end{table}

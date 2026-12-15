@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrcrrr}
+\toprule
+Arm & median $S$ & IQR & $S<0$ & clean rel.\ MSE & $p$ vs.\ control \\
+\midrule
+No noise & +0.63 & [+0.32, +0.82] & 0/10 & 0.0007 & -- \\
+Dropout, one mask for both paths & -0.44 & [-0.56, -0.29] & 9/10 & 0.0051 & $2.5\times10^{-4}$ \\
+Dropout, independent masks & +0.47 & [+0.42, +0.54] & 0/10 & 0.0040 & 0.473 \\
+Dropout on the direct path only & +0.42 & [-0.34, +0.44] & 4/10 & 0.0007 & 0.045 \\
+Dropout on the downstream path only & -0.02 & [-0.08, +0.13] & 6/10 & 0.0013 & $7.7\times10^{-4}$ \\
+Multiplicative, one draw for both paths & -0.29 & [-0.42, -0.05] & 9/10 & 0.0039 & $2.5\times10^{-4}$ \\
+Multiplicative, independent draws & +0.49 & [+0.46, +0.58] & 0/10 & 0.0036 & 0.850 \\
+\bottomrule
+\end{tabular}
+\caption{Shared versus independent noise draws for the two paths that read $h_1$ (10 fresh seeds per arm; protocol frozen before the run). $p$: two-sided Mann--Whitney against no noise. Shared against independent: Dropout: $9.1\times10^{-5}$ one-sided, verdict sharing necessary. Multiplicative: $9.1\times10^{-5}$ one-sided, verdict sharing necessary.}
+\label{tab:r23}
+\end{table}

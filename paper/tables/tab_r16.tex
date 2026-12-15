@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Cell & $\rho$ & $c^{\mathrm{LN}}_{dr}$ & $c^{\mathrm{blocks}}_{dr}$ & $\rho_{\mathrm{blocks}}$ & $\rho_{\mathrm{blocks}}>0$ & min acc. \\
+\midrule
+3 layers, one task & -0.20 & -0.74 & +0.06 & -0.03 & 0/5 & 0.999 \\
+6 layers, one task & -0.22 & -0.69 & +0.37 & +0.30 & 5/5 & 0.998 \\
+3 layers, three tasks & -0.04 & -0.47 & +0.25 & +0.02 & 4/5 & 0.976 \\
+6 layers, three tasks & +0.20 & -0.60 & +2.45 & +0.29 & 5/5 & 0.998 \\
+\bottomrule
+\end{tabular}
+\caption{Depth and task diversity without dropout (five seeds per cell). Medians over seeds of the per-seed median over the top-4 heads.}
+\label{tab:r16}
+\end{table}

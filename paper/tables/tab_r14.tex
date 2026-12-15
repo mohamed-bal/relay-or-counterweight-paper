@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Arm & $\rho$ & $c^{\mathrm{LN}}_{dr}$ & $c^{\mathrm{blocks}}_{dr}$ & $\rho_{\mathrm{blocks}}$ & blocks $<0$ & min acc. \\
+\midrule
+No dropout & -0.20 & -0.77 & +0.29 & -0.02 & 0/8 & 0.997 \\
+DropHead 0.2 & -0.36 & -0.86 & +0.04 & -0.05 & 4/8 & 0.996 \\
+Residual dropout 0.1 & -0.20 & -0.80 & +0.39 & -0.01 & 0/8 & 0.996 \\
+No LayerNorm & -0.00 & 0.00 & +1.00 & -0.00 & 0/8 & 0.991 \\
+\bottomrule
+\end{tabular}
+\caption{Transformers (8 seeds per arm). Entries are medians over seeds of the per-seed median over the top-4 heads.}
+\label{tab:r14}
+\end{table}

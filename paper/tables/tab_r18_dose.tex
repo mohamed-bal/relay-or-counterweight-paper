@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Dose test at step 143000. Medians over gated runs of run-level medians over selected heads. $b$: centred regression slope of $r_{\text{blocks}}$ on $d$; $\Lambda=b(0.03)/b(1)$ per run (runs with $b(1)<0$).}
+\label{tab:r18}
+\begin{tabular}{llrrrrrr}
+\toprule
+Size & Task & $n$ & $\rho_{\text{blocks}}(0.03)$ & $\rho_{\text{blocks}}(1)$ & $b(0.03)$ & $b(1)$ & median $\Lambda$ \\
+\midrule
+160m & induction_w & 5 & -0.48 & -0.35 & -0.58 & -0.33 & +1.49 \\
+410m & induction_w & 10 & -0.81 & -0.73 & -0.46 & -0.32 & +1.25 \\
+1b & induction_w & 1 & -0.75 & -0.74 & -0.74 & -0.60 & +1.23 \\
+1.4b & induction_w & 1 & -0.91 & -0.88 & -0.60 & -0.46 & +1.31 \\
+\midrule
+160m & ioi & 10 & +0.04 & +0.06 & +0.01 & +0.00 & +1.00 \\
+410m & ioi & 9 & -0.55 & -0.45 & -0.13 & -0.12 & +0.92 \\
+1b & ioi & 1 & -0.73 & -0.82 & -0.54 & -0.57 & +0.94 \\
+1.4b & ioi & 1 & -0.92 & -0.92 & -0.34 & -0.37 & +0.93 \\
+\bottomrule
+\end{tabular}
+\end{table}

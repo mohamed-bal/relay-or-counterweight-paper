@@ -1,0 +1,8 @@
+* text=auto eol=lf
+frozen/** -text
+results/** -text
+registry/** -text
+data/** -text
+*.pdf binary
+*.png binary
+*.npy binary

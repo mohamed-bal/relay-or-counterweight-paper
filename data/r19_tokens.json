@@ -1,0 +1,12 @@
+{
+ "dataset": "monology/pile-uncopyrighted",
+ "dataset_revision": "3be90335b66f24456a5d6659d9c8d208c0357119",
+ "tokenizer": [
+  "EleutherAI/pythia-160m",
+  "step143000"
+ ],
+ "n_tokens": 100073472,
+ "docs": 71796,
+ "sha256": "2d55ae50f8f8fe806bb41ed97a06e60357e1babdafbb609f315411ed9a703ea3",
+ "time": "2026-12-14 14:05:53"
+}

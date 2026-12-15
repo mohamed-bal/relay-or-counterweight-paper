@@ -1,0 +1,15 @@
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Arm & seeds with $\mathrm{Spearman}<0$ & median Spearman & range \\
+\midrule
+No noise & 6/10 & -0.07 & [-0.20, +0.50] \\
+Dropout 0.2 & 9/10 & -0.21 & [-0.52, +0.48] \\
+Multiplicative & 8/10 & -0.24 & [-0.60, +0.41] \\
+\bottomrule
+\end{tabular}
+\caption{Denoising prediction: per-seed rank correlation between $R^2(h_i\mid h_{-i})$ and $c_{dr,i}$ over all 16 units.}
+\label{tab:r15}
+\end{table}

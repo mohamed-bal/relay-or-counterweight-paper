@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Row & Question & Per-seed condition & Seeds & Verdict \\
+\midrule
+H29.1 & Sharing is more oppositional than independent draws & $L(S,I)\wedge L(S,J)$ & 10/10; 9 with fit & supported, fit comparable \\
+H29.2a & The expected linear penalty suffices & $L(P,B)\wedge D_B<D_P/2$ & 10/10; 10 with fit & supported, fit comparable \\
+H29.2b & The initial split matters & $L(S,E)\wedge D_E<D_S\wedge|T_E/T_S-1|\le0.2$ & 10/10; 10 with fit & supported, fit comparable \\
+H29.2c & Extra difference pressure acts selectively (linear) & $L(S,G)\wedge L(U,G)\wedge\dots$ & 10/10; 6 with fit & supported, fit unresolved \\
+H29.2d & Same in tanh & $L(S,G)\wedge L(U,G)\wedge\dots$ & 10/10; 10 with fit & supported, fit comparable \\
+H29.3 & Linear shared noise usually gives a counterweight & $C_S>0\wedge S_{\mathrm{w}}<0$ & 7/10 & intermediate \\
+H29.4 & Aggregate output protection & $K_S>0$ & 3/10 & not supported (exploratory) \\
+\bottomrule
+\end{tabular}
+\caption{R29 verdicts, tested in the fixed order shown; testing stops at the first row that is not supported, and later rows are exploratory. $L(X,Y)$ means $C_X-C_Y>0.10$ and $C_Y<-0.10$ in the same seed. 9--10 seeds: supported; 6--8: intermediate; 0--5: not supported. A supported row is fit-comparable only if at least 9 seeds also have held-out fits within 0.01 for every compared pair.}
+\label{tab:r29rows}
+\end{table}

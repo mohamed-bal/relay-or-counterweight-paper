@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Arm & $c^{\text{blocks}}_{dr}$ & $<0$ & $\rho_{\text{blocks}}$ & $c^{\text{LN}}_{dr}$ & $\rho$ & $p$ \\
+\midrule
+No dropout & +0.25 & 2/10 & -0.01 & -0.76 & -0.17 & -- \\
+DropHead, one mask for every reader & -0.03 & 6/10 & -0.08 & -0.86 & -0.39 & -- \\
+DropHead, direct readout split from later sublayers & +0.21 & 2/10 & -0.02 & -0.89 & -0.30 & 0.007 \\
+DropHead, one mask per reader & +0.16 & 0/10 & +0.00 & -0.91 & -0.29 & $1.2\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{Shared versus split DropHead in 3-layer transformers (10 fresh seeds per arm; protocol frozen before the run; medians over seeds). $p$: one-sided Mann--Whitney that one shared mask gives a lower $c^{\text{blocks}}_{dr}$ than the arm in the row. One shared mask against no dropout: $p=0.003$.}
+\label{tab:r24}
+\end{table}

@@ -1,0 +1,57 @@
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{8.4cm}>{\raggedright\arraybackslash}p{3.8cm}}
+\caption{Every preregistered prediction tested for this paper, in the order it was tested.}\label{tab:ledger}\\
+\toprule
+ID & Preregistered prediction & Outcome \\
+\midrule
+\endfirsthead
+\toprule
+ID & Preregistered prediction & Outcome \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+P0 & Second-order expansion reproduces the dropout excess loss within 15\% & Failed (44\%) \\
+P1 & Coupling falls monotonically with dropout rate & Failed \\
+P2 & Opposition follows the dropped layer & Failed (decoupling) \\
+H1 & Dropout on $h_1$: counterweight in $\ge8/10$, no noise: relay in $\ge8/10$ & Supported (10/10, 10/10) \\
+H2 & Label noise produces counterweights & Failed (null) \\
+H3 & Noise with dropout's moments suffices & Supported (10/10) \\
+H4 & Noise on $h_2$ leaves the coupling unchanged & Failed (stronger relay) \\
+H5 & Endogenous ReLU sparsity acts as dropout & Failed \\
+D & Opposition grows with predictability of the unit under noise & Supported, weak \\
+T1 & Transformers without dropout: LN term $<0$ and block term $>0$ in $\ge7/8$ & Supported (8/8, 8/8) \\
+T2 & Both DropHead and residual dropout lower the block term & Failed (DropHead only) \\
+T3 & Without LayerNorm the total readout is a relay & Failed ($\rho\approx0$) \\
+U1 & Depth lowers the block coupling & Failed (opposite) \\
+U2 & Task diversity lowers the block coupling & Failed \\
+U3 & Some cell shows block-level counterweights & Failed \\
+H17.1 & Pythia IOI: joint top-3 mean compensation $>0$ at 160M and 410M, LN share $<0.25$ at 410M & Supported (replicated) \\
+H17.2 & Pythia-410M IOI: per-example block counterweight & Supported (8/9) \\
+H17.3 & $\rho_{\text{blocks}}$ falls with model size & Supported (both tasks) \\
+H17.4 & Block term falls over training and starts as a relay & IOI supported; induction in part \\
+H17.5 & LayerNorm share falls with model size & Failed \\
+H18.1 & Pythia-410M: block counterweight present at dose $0.03$ & Supported (both tasks) \\
+H18.2 & Pythia-410M: $\Lambda=b(0.03)/b(1)\in[0.5,2]$ (linear) & Supported (1.25, 0.92) \\
+H18c.1 & Pythia-410M: block counterweight specific to the head against norm-matched random perturbations, both tasks & Induction supported ($-0.33$); IOI not shown \\
+H23.1 & Dropout on $h_1$: the shared mask is needed; independent masks for the two paths give $\le5/10$ counterweights & Supported (9/10 vs 0/10) \\
+H23.2 & Same for multiplicative noise & Supported (9/10 vs 0/10) \\
+H24.1 & Transformers: DropHead lowers the block term only with one mask for the direct readout and later sublayers & Supported ($p=0.007$) \\
+H24.2 & Same against one mask per reader & Supported ($p=1.2\times10^{-4}$) \\
+H25.1 & Batch 2 does not make two-path networks counterweights (expectation) & Held (0/10; no shift) \\
+H25.2 & Weight noise upstream of the layer gives counterweights; noise on one reader's weights does not & Failed (direct-readout noise 6/10 near zero) \\
+H26.2 & Rank-2 shared noise gives fewer counterweights than unit-specific noise & Supported as registered (3/10 vs 10/10); not robust to neutral selection \\
+H26.3 & Same for rank-1 shared noise & Supported as registered (3/10 vs 10/10); not robust to neutral selection \\
+H28.1 & Unit-specific noise: peer-reference fingerprint $Q\ge0.3$ in $\ge9/10$ & Failed (5/10) \\
+H28.2 & Opposition stronger off the clean manifold than along it & Failed (5/10; $\gamma_N=0.97$, $\gamma_T=1.02$) \\
+H28.3 & The fingerprint tracks the exact manifold contrast across networks & Failed (Spearman 0.30, $p=0.062$) \\
+H28.4 & Peer gain $>0$ (expected not reliable) & Held as expected (5/10) \\
+H29.1 & Sharing more oppositional than independent draws & Supported (10/10, fit comparable) \\
+H29.2a & Analytic sum penalty alone gives opposition; adding the difference penalty removes it & Supported (10/10, fit comparable) \\
+H29.2b & Equal initial split at fixed function removes opposition & Supported (10/10, fit comparable) \\
+H29.2c & Difference penalty removes opposition, sum penalty keeps it (linear) & Supported (10/10); fit unresolved (6/10) \\
+H29.2d & Same with a tanh branch & Supported (10/10, fit comparable) \\
+H29.3 & Linear shared noise usually gives a counterweight & Intermediate (7/10); sequence stops \\
+H29.4 & Shared noise protects the output, $K>0$ (expected not) & Held as expected (3/10; exploratory) \\
+\end{longtable}
+}

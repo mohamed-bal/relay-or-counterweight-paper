@@ -1,0 +1,379 @@
+PASS  gate 0 calibration
+PASS  deterministic training
+PASS  sigma 0 reduces S, I and J to N exactly
+PASS  unknown noise label is rejected
+PASS  noise replay: data stream common to all arms, shared stream identical in S E G U W, INDEP stream sequential
+PASS  one-step decay on every tensor: W1 and b1 untouched, W2 b2 a1 c1 a2 c2 shrink by lr*wd
+PASS  decay groups match the specification in every arm
+PASS  float64 equal split: total kept, difference zero, product update, output and every ablation unchanged (< 1e-9)
+PASS  float32 equal split on actual initialisations, first minibatch (max 8.94e-08 < 1e-5)
+PASS  equal split makes a1 equal W2^T a2 at update 0
+PASS  branch gradient equals autograd Jacobian; Q+ and Q- match their definitions (float64)
+PASS  planted controls: relay twin C=-1 K=-3, antisymmetric split C=+0.6, r=-3d C=+0.6 K=-3, silent branch collapses
+PASS  linear dead-zone signs equal empirical correlations on a trained network
+PASS  matched-minus-crossed identity on trained linear weights (err 2.0e-16)
+PASS  matched-minus-crossed identity on trained tanh weights (err 2.1e-16)
+PASS  every row reaches SUPPORTED, INTERMEDIATE, NOT_SUPPORTED and INCONCLUSIVE_GATE; the sequence stops at the first non-SUPPORTED
+PASS  path collapse blocks one seed visibly; a tie at the 0.10 margin fails; a zero comparator fails; fit labels
+PASS  schema validation: duplicates, missing and unexpected seeds, ranges, shapes, non-finite values; strict JSON
+SELFTEST PASS
+linear_N       done 16s
+linear_S       done 29s
+linear_I       done 44s
+linear_J       done 58s
+linear_E       done 72s
+linear_G       done 89s
+linear_U       done 105s
+linear_P       done 121s
+linear_B       done 137s
+linear_W       done 151s
+tanh_N         done 162s
+tanh_S         done 175s
+tanh_I         done 188s
+tanh_G         done 205s
+tanh_U         done 223s
+tanh_W         done 236s
+{
+ "tests": {
+  "H29_1": {
+   "arms": [
+    "linear_S",
+    "linear_I",
+    "linear_J"
+   ],
+   "count": 10,
+   "seeds_passing": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "SUPPORTED",
+   "joint_fit_count": 9,
+   "fit_failed_seeds": [
+    22
+   ],
+   "fit_label": "FIT_COMPARABLE",
+   "fit_differences": {
+    "linear_S-linear_I": [
+     0.00429613775563943,
+     0.0002914339360996568,
+     0.012129555341065827,
+     0.005393621938171542,
+     0.007173044670288682,
+     0.004202305119101312,
+     0.00486245689369154,
+     0.008621626019191636,
+     0.007689411957844413,
+     0.0056505920823147725
+    ],
+    "linear_S-linear_J": [
+     -0.00327859594756098,
+     -0.005803942065429547,
+     0.004319624244839757,
+     -0.004198087583127473,
+     0.0034820026536327743,
+     -0.0018434636544934335,
+     -0.007666752287891317,
+     0.001213634023676087,
+     0.0021830254116101504,
+     -0.004792046446839681
+    ]
+   },
+   "status": "CONFIRMATORY"
+  },
+  "H29_2a": {
+   "arms": [
+    "linear_P",
+    "linear_B"
+   ],
+   "count": 10,
+   "seeds_passing": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "SUPPORTED",
+   "joint_fit_count": 10,
+   "fit_failed_seeds": [],
+   "fit_label": "FIT_COMPARABLE",
+   "fit_differences": {
+    "linear_P-linear_B": [
+     0.00019887037952277635,
+     -0.0006887789959707791,
+     -0.0034622196739079007,
+     0.000899577070537165,
+     0.0008275309548123853,
+     0.0011490916172689682,
+     0.0006049896405628703,
+     0.0004083857863224627,
+     -0.001868546965666587,
+     1.866329970562873e-05
+    ]
+   },
+   "status": "CONFIRMATORY"
+  },
+  "H29_2b": {
+   "arms": [
+    "linear_S",
+    "linear_E"
+   ],
+   "count": 10,
+   "seeds_passing": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "SUPPORTED",
+   "joint_fit_count": 10,
+   "fit_failed_seeds": [],
+   "fit_label": "FIT_COMPARABLE",
+   "fit_differences": {
+    "linear_S-linear_E": [
+     0.0012948674552017425,
+     -0.00032906260685384645,
+     0.00019848758238542874,
+     0.0007663244818836637,
+     0.0005145115971697534,
+     -0.0016716076544153,
+     0.0003960059333101701,
+     -0.0009046333996397711,
+     0.0007089869771558094,
+     0.0001034638388600316
+    ]
+   },
+   "status": "CONFIRMATORY"
+  },
+  "H29_2c": {
+   "arms": [
+    "linear_S",
+    "linear_G",
+    "linear_U"
+   ],
+   "count": 10,
+   "seeds_passing": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "SUPPORTED",
+   "joint_fit_count": 6,
+   "fit_failed_seeds": [
+    21,
+    22,
+    24,
+    25
+   ],
+   "fit_label": "FIT_UNRESOLVED",
+   "fit_differences": {
+    "linear_S-linear_G": [
+     -0.0013680086943920894,
+     -0.0019139348630948794,
+     -0.0029889498916631577,
+     0.0007753143882544104,
+     0.002637272835828413,
+     -0.00025605766016871187,
+     0.0006693792817757047,
+     -0.009410546142624345,
+     0.0001179196705097911,
+     0.0009231350259875162
+    ],
+    "linear_U-linear_G": [
+     0.007018912839932601,
+     0.010445672952381965,
+     0.012500838956770108,
+     0.008935364041665186,
+     0.012451616123460452,
+     0.01056748689588957,
+     0.006505544702268478,
+     0.00019768418998834456,
+     0.007421349257586328,
+     0.008469798145446218
+    ]
+   },
+   "status": "CONFIRMATORY"
+  },
+  "H29_2d": {
+   "arms": [
+    "tanh_S",
+    "tanh_G",
+    "tanh_U"
+   ],
+   "count": 10,
+   "seeds_passing": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "SUPPORTED",
+   "joint_fit_count": 10,
+   "fit_failed_seeds": [],
+   "fit_label": "FIT_COMPARABLE",
+   "fit_differences": {
+    "tanh_S-tanh_G": [
+     -0.001129827127415533,
+     -0.00015446559915042188,
+     -0.0015991756478584964,
+     -0.001112168581786116,
+     0.00020869605684960312,
+     -0.0015647251568529086,
+     -6.93615026965029e-05,
+     -0.0004813851483472611,
+     -0.0008802114483336017,
+     -0.0011239935273771135
+    ],
+    "tanh_U-tanh_G": [
+     0.0009308453346328627,
+     0.0009887335396982838,
+     -0.00043299802218890304,
+     0.0002851693143295494,
+     0.0012963816212936993,
+     0.0006891551035250743,
+     0.002354121321235328,
+     0.001013152833904453,
+     -0.0006151956682663613,
+     0.0007921702478740624
+    ]
+   },
+   "status": "CONFIRMATORY"
+  },
+  "H29_3": {
+   "arms": [
+    "linear_S"
+   ],
+   "count": 7,
+   "seeds_passing": [
+    20,
+    22,
+    23,
+    24,
+    25,
+    26,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "INTERMEDIATE",
+   "status": "CONFIRMATORY"
+  },
+  "H29_4": {
+   "arms": [
+    "linear_S"
+   ],
+   "count": 3,
+   "seeds_passing": [
+    22,
+    23,
+    29
+   ],
+   "path_collapse_or_undefined": [],
+   "verdict": "NOT_SUPPORTED",
+   "status": "EXPLORATORY"
+  },
+  "fit_held_mechanism": true
+ },
+ "validation": {
+  "linear_N": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_S": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_I": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_J": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_E": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_G": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_U": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_P": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_B": {
+   "valid": true,
+   "problems": []
+  },
+  "linear_W": {
+   "valid": true,
+   "problems": []
+  },
+  "tanh_N": {
+   "valid": true,
+   "problems": []
+  },
+  "tanh_S": {
+   "valid": true,
+   "problems": []
+  },
+  "tanh_I": {
+   "valid": true,
+   "problems": []
+  },
+  "tanh_G": {
+   "valid": true,
+   "problems": []
+  },
+  "tanh_U": {
+   "valid": true,
+   "problems": []
+  },
+  "tanh_W": {
+   "valid": true,
+   "problems": []
+  }
+ }
+}

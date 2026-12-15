@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small
+\caption{Specificity over training in Pythia-410M (exploratory; three runs). Entries: $S$ against the norm-matched rotation; in parentheses $\rho_{\text{blocks}}$ of the head's own perturbation and of the control.}
+\label{tab:r18ctime}
+\begin{tabular}{llrrr}
+\toprule
+Task & Run & step 4000 & step 16000 & step 143000 \\
+\midrule
+IOI & original & +0.44 (+0.79 / +0.22) & +0.21 (+0.08 / -0.00) & -0.30 (-0.76 / -0.49) \\
+IOI & seed 1 & +0.47 (+0.70 / +0.21) & +0.07 (-0.08 / -0.13) & -0.25 (-0.59 / -0.32) \\
+IOI & seed 2 & +0.46 (+0.59 / +0.15) & -0.22 (-0.54 / -0.29) & -0.34 (-0.73 / -0.39) \\
+\midrule
+induction & original & -0.21 (-0.29 / -0.11) & -0.26 (-0.42 / -0.16) & -0.33 (-0.84 / -0.48) \\
+induction & seed 1 & -0.11 (-0.21 / -0.11) & -0.36 (-0.59 / -0.24) & -0.33 (-0.84 / -0.45) \\
+induction & seed 2 & -0.07 (-0.25 / -0.13) & -0.43 (-0.63 / -0.22) & -0.39 (-0.87 / -0.47) \\
+\bottomrule
+\end{tabular}
+\end{table}

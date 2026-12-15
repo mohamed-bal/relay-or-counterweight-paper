@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Branch & Arm & $C$ & $C>0$ & $K$ & $K>0$ & Fit \\
+\midrule
+linear & Clean & -0.63 & 0/10 & -3.98 & 0/10 & 0.0016 \\
+linear & Shared noise (S) & +0.11 & 7/10 & -0.09 & 3/10 & 0.0186 \\
+linear & Independent draws (I) & -0.98 & 0/10 & -2.68 & 0/10 & 0.0128 \\
+linear & Independent, $\sigma\sqrt2$ (J) & -0.97 & 0/10 & -2.68 & 0/10 & 0.0222 \\
+linear & Shared, equal initial split (E) & -0.30 & 0/10 & -0.36 & 0/10 & 0.0179 \\
+linear & Shared $+\,Q_-$ (G) & -1.00 & 0/10 & -2.88 & 0/10 & 0.0193 \\
+linear & Shared $+\,Q_+$ (U) & +0.26 & 10/10 & -0.01 & 4/10 & 0.0275 \\
+linear & Clean $+\,Q_+$ (P) & +0.28 & 10/10 & -0.03 & 4/10 & 0.0123 \\
+linear & Clean $+\,Q_+ + Q_-$ (B) & -1.00 & 0/10 & -2.96 & 0/10 & 0.0121 \\
+linear & Shared, weight decay 1 (W) & -0.94 & 0/10 & -1.92 & 0/10 & 0.0185 \\
+tanh & Clean & -0.21 & 1/10 & -2.23 & 0/10 & 0.0009 \\
+tanh & Shared noise (S) & +0.60 & 10/10 & -0.31 & 4/10 & 0.0038 \\
+tanh & Independent draws (I) & -0.32 & 0/10 & -7.83 & 0/10 & 0.0035 \\
+tanh & Shared $+\,Q_-$ (G) & -0.27 & 0/10 & -12.41 & 0/10 & 0.0051 \\
+tanh & Shared $+\,Q_+$ (U) & +0.63 & 10/10 & -0.03 & 5/10 & 0.0054 \\
+tanh & Shared, weight decay 1 (W) & -0.68 & 0/10 & -3.09 & 0/10 & 0.0053 \\
+\bottomrule
+\end{tabular}
+\caption{Opposition $C$ and protection $K$ by training arm (R29, seeds 20--29, protocol frozen before the run; medians over seeds; all 16 units, no selection). $C>0$ is opposition, $K>0$ is less squared output displacement than with the downstream path frozen. Fit is held-out relative MSE. $Q_\pm=\sigma^2\,\mathbb{E}\sum_i h_i^2(a_i\pm g_i)^2$ are analytic penalties on the sum and the difference of the two paths' sensitivities.}
+\label{tab:r29arms}
+\end{table}

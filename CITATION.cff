@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "Relay or Counterweight? Downstream Responses to Hidden-Unit and Attention-Head Ablation"
+type: software
+authors:
+  - family-names: Bal
+    given-names: Mohamed Abdessalem
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/mohamed-bal/relay-or-counterweight-paper"

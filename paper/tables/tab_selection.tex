@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Arm & (a) by full damage & (b) by frozen damage & (c) all units, weighted \\
+\midrule
+No noise (R13) & +0.44 (2) & -0.14 (7) & +0.15 (3) \\
+Dropout on $h_1$ (R13) & -0.52 (10) & -0.83 (10) & -0.74 (10) \\
+Multiplicative noise on $h_1$ (R13) & -0.42 (10) & -0.80 (10) & -0.69 (10) \\
+Additive noise on $h_1$ (R13) & -0.46 (6) & -0.68 (10) & -0.60 (10) \\
+Input noise (R13) & +0.88 (0) & +0.56 (1) & +0.59 (0) \\
+Dropout on $h_2$ (R13) & +1.00 (0) & +0.52 (0) & +0.88 (0) \\
+Dropout, one draw for both paths (R23) & -0.44 (9) & -0.82 (10) & -0.71 (10) \\
+Dropout, one draw per path (R23) & +0.47 (0) & +0.51 (0) & +0.46 (0) \\
+Multiplicative, one draw (R23) & -0.29 (9) & -0.78 (10) & -0.66 (10) \\
+Multiplicative, one draw per path (R23) & +0.49 (0) & +0.55 (0) & +0.50 (0) \\
+Weight noise on $W_1$ (R25) & -0.26 (8) & -0.41 (10) & -0.40 (10) \\
+Weight noise on $W_2$ (R25) & +0.77 (0) & +0.77 (0) & +0.80 (0) \\
+Unit-specific noise (R26) & -0.48 (10) & -0.85 (10) & -0.71 (10) \\
+Rank-2 shared noise (R26) & +0.34 (3) & -0.43 (9) & -0.18 (9) \\
+Rank-1 shared noise (R26) & +0.29 (3) & -0.19 (8) & -0.24 (9) \\
+\bottomrule
+\end{tabular}
+\caption{Sensitivity of the two-path coupling to the unit-selection rule (post hoc, not preregistered). Median per-seed $S$ over 10 deterministic retrainings of the original networks, with the number of negative seeds in parentheses. (a) is the rule used in the preregistered rounds: the four units with the largest damage after downstream recomputation. A unit whose downstream path opposes its ablation lowers its own damage under (a), so (a) favours relays. (b) selects the four units with the largest frozen damage $E[d^2]$; (c) averages all 16 units weighted by frozen damage.}
+\label{tab:selection}
+\end{table}
